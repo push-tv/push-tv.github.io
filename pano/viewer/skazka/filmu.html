@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
-    <title>ДОВЖЕНКО.ПЕРШИЙ ПОГЛЯД (2026)ДИВИТИСЯ ОНЛАЙН</title>
+    <title>MY 360 PROJECT</title>
     <style>
         html, body {
             width: 100%;
@@ -28,6 +28,7 @@
 (function () {
     const params = new URLSearchParams(location.search);
     const id = params.get("id");
+    const domain = "https://push-tv.github.io";
 
     embedpano({
         swf: "krpano.swf",
@@ -41,7 +42,7 @@
             if (!id) return;
 
             fetch(
-                "https://push-tv.github.io/pano/viewer/skazka/filmu/" +
+                domain + "/pano/viewer/skazka/" +
                 encodeURIComponent(id) + ".html"
             )
             .then(response => {
