@@ -1,5 +1,4 @@
 var id = new URLSearchParams(location.search).get("id") || "alcazar_arquitectonico";
-
 fetch("https://push-tv.github.io/pano/viewer/skazka/" + id + ".html")
   .then(e => e.text())
   .then(e => {
