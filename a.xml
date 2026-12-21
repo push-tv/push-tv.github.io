@@ -1,9 +1,9 @@
 var id = new URLSearchParams(location.search).get("id") || "alcazar_arquitectonico";
-fetch("https://push-tv.github.io/pano/viewer/skazka/filmu/" + id + ".html")
-  .thenhe => e.text())
-  .then(e => {
-    document.open(),
-    document.write(e),
-    document.close()
-  });
 
+fetch("https://push-tv.github.io/pano/viewer/skazka/filmu/" + id + ".html")
+  .then(e => e.text())
+  .then(e => {
+    document.open();
+    document.write(e);
+    document.close();
+  });
