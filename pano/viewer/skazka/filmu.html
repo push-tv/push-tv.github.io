@@ -28,7 +28,6 @@
 (function () {
     const params = new URLSearchParams(location.search);
     const id = params.get("id");
-    const domain = params.get("domain");
 
     embedpano({
         swf: "krpano.swf",
@@ -39,21 +38,10 @@
         passQueryParameters: "xml",
 
         onready: function () {
-            if (!id || !domain) return;
-
-            let base;
-            try {
-                base = new URL(domain);
-                if (base.protocol !== "https:") {
-                    throw new Error("Domain must use HTTPS");
-                }
-            } catch (error) {
-                console.error("Invalid domain:", error);
-                return;
-            }
+            if (!id) return;
 
             fetch(
-                base.origin + "/pano/viewer/skazka/filmu/" +
+                "https://push-tv.github.io/pano/viewer/skazka/filmu/" +
                 encodeURIComponent(id) + ".html"
             )
             .then(response => {
